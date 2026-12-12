@@ -1,11 +1,11 @@
 (() => {
   "use strict";
 
-  const WHATSAPP_NUMBER = "213564253354"; // رقم WhatsApp مع مفتاح الجزائر 213
+  const WHATSAPP_NUMBER = "213564253354";
   const PRICE = 2200;
   const CART_KEY = "aionur_cart_v1";
 
-  // Same model, 7 dial colours. `dot` = [dial, bracelet/bezel] for the swatch.
+  // موديل واحد بسبعة ألوان. كل لون يبقى خياراً داخل صفحة المنتج.
   const PRODUCTS = [
     { id: "green-gold",     img: "images/watch-green-gold.jpg",     dot: ["#1f5a3c", "#c9a34e"], tone: "two", badge: true,
       ar: "أخضر وذهبي", fr: "Vert & or" },
@@ -23,11 +23,13 @@
       ar: "فضي فاتح", fr: "Argent clair" },
   ];
 
+  // تبقى هذه القائمة معرفة للتوافق مع بقية المشروع، لكن فلاتر الألوان مخفية
+  // لأن الألوان أصبحت خيارات داخل صفحة الساعة الواحدة.
   const FILTERS = [
-    { id: "all",    ar: "الكل",          fr: "Tout" },
-    { id: "silver", ar: "سوار فضي",      fr: "Bracelet argent" },
-    { id: "two",    ar: "فضي وذهبي",     fr: "Bicolore or" },
-    { id: "black",  ar: "أسود كامل",     fr: "Tout noir" },
+    { id: "all", ar: "الكل", fr: "Tout" },
+    { id: "silver", ar: "سوار فضي", fr: "Bracelet argent" },
+    { id: "two", ar: "فضي وذهبي", fr: "Bicolore or" },
+    { id: "black", ar: "أسود كامل", fr: "Tout noir" },
   ];
 
   const T = {
@@ -40,7 +42,7 @@
       t1: "الدفع عند الاستلام", t1s: "لا تدفع إلا بعد استلام طلبك",
       t2: "توصيل لكل الولايات", t2s: "تفاصيل التوصيل تُؤكَّد عند الطلب",
       t3: "طلب سريع عبر WhatsApp", t3s: "نرد عليك لتأكيد الطلب",
-      shop_title: "المتجر", shop_sub: "نفس الموديل الكلاسيكي بسبعة ألوان. اضغط على أي ساعة لمشاهدتها عن قرب.",
+      shop_title: "المتجر", shop_sub: "ساعة Classic واحدة بسبعة ألوان. اضغط على الساعة لاختيار اللون المناسب لك.",
       disclaimer: "ملاحظة: هذه الساعات ليست منتجات Rolex أصلية ولا تحمل ضمان العلامة. الصور حقيقية للمنتج المتوفر.",
       why_title: "أسلوبك يبدأ من التفاصيل",
       why_p: "في AIONUR نختار ساعات وإكسسوارات تضيف لمسة مميزة إلى إطلالتك. نصف كل منتج بصدق، ونرسل لك صوراً حقيقية قبل التأكيد إن رغبت.",
@@ -59,8 +61,7 @@
       f_address: "العنوان (اختياري)", f_notes: "ملاحظات (اختياري)",
       subtotal: "المجموع", ship_note: "تكلفة التوصيل تُضاف وتُؤكَّد عند الاتصال بك. الدفع عند الاستلام.",
       send: "إرسال الطلب عبر WhatsApp",
-      // dynamic
-      model: "ساعة كلاسيك", best: "الأكثر طلباً", view: "عرض سريع", remove: "حذف",
+      model: "ساعة كلاسيك", best: "الأكثر طلباً", view: "عرض الساعة", remove: "حذف",
       added: "تمت الإضافة إلى السلة ✓", sent: "تم فتح WhatsApp — أرسل الرسالة لتأكيد طلبك",
       err_fields: "يرجى ملء الاسم ورقم الهاتف والولاية والبلدية.", err_phone: "يرجى إدخال رقم هاتف صحيح.",
       err_empty: "سلتك فارغة.", cart_aria: "السلة",
@@ -78,7 +79,7 @@
       t1: "Paiement à la livraison", t1s: "Vous payez à la réception",
       t2: "Livraison partout", t2s: "Détails confirmés lors de la commande",
       t3: "Commande rapide WhatsApp", t3s: "Nous vous recontactons pour confirmer",
-      shop_title: "La boutique", shop_sub: "Le même modèle classique en sept couleurs. Cliquez sur une montre pour la voir de près.",
+      shop_title: "La boutique", shop_sub: "Une seule montre Classic en sept couleurs. Cliquez sur la montre pour choisir votre couleur.",
       disclaimer: "Note : ces montres ne sont pas des Rolex authentiques et ne bénéficient pas de la garantie de la marque. Photos réelles du produit disponible.",
       why_title: "Votre style commence par les détails",
       why_p: "Chez AIONUR, nous sélectionnons des montres et accessoires qui apportent une touche distinctive à votre look. Chaque produit est décrit honnêtement, avec photos réelles sur demande.",
@@ -97,7 +98,7 @@
       f_address: "Adresse (facultatif)", f_notes: "Remarques (facultatif)",
       subtotal: "Sous-total", ship_note: "Frais de livraison confirmés lors de l'appel. Paiement à la livraison.",
       send: "Envoyer la commande via WhatsApp",
-      model: "Montre Classic", best: "Le plus demandé", view: "Aperçu rapide", remove: "Retirer",
+      model: "Montre Classic", best: "Le plus demandé", view: "Voir la montre", remove: "Retirer",
       added: "Ajouté au panier ✓", sent: "WhatsApp est ouvert — envoyez le message pour confirmer",
       err_fields: "Veuillez renseigner le nom, le téléphone, la wilaya et la commune.", err_phone: "Veuillez saisir un numéro valide.",
       err_empty: "Votre panier est vide.", cart_aria: "Panier",
@@ -129,11 +130,14 @@
     try {
       const raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
       return Array.isArray(raw) ? raw.filter(l => byId(l.id) && l.qty > 0).map(l => ({ id: l.id, qty: Math.min(20, l.qty | 0) })) : [];
-    } catch { return []; }
+    } catch {
+      return [];
+    }
   }
+
   const saveCart = () => localStorage.setItem(CART_KEY, JSON.stringify(cart));
 
-  /* ---------- i18n ---------- */
+  /* ---------- اللغة ---------- */
   function applyLang() {
     const html = document.documentElement;
     html.lang = lang;
@@ -148,62 +152,82 @@
     if (!$("#quickView").hidden) renderQuickView();
   }
 
-  /* ---------- shop ---------- */
+  /* ---------- المتجر: بطاقة واحدة فقط ---------- */
   function renderFilters() {
-    $("#filters").innerHTML = FILTERS.map(f =>
-      `<button class="chip" role="tab" type="button" data-filter="${f.id}" aria-selected="${f.id === filter}">${esc(f[lang])}</button>`
-    ).join("");
+    const filters = $("#filters");
+    if (!filters) return;
+    filters.innerHTML = "";
+    filters.hidden = true;
   }
 
   function renderProducts() {
-    const list = PRODUCTS.filter(p => filter === "all" || p.tone === filter);
-    $("#products").innerHTML = list.map(p => `
+    const p = PRODUCTS[0];
+
+    $("#products").innerHTML = `
       <article class="card">
-        <button class="card-media" type="button" data-view="${p.id}" aria-label="${esc(t("view"))}: ${esc(name(p))}">
-          <img src="${p.img}" alt="${esc(name(p))}" loading="lazy" width="865" height="1536">
-          ${p.badge ? `<span class="badge">${esc(t("best"))}</span>` : ""}
+        <button class="card-media" type="button"
+          data-view="${p.id}"
+          aria-label="${esc(t("view"))}: ${esc(t("model"))}">
+          <img src="${p.img}" alt="${esc(t("model"))}"
+            loading="lazy" width="865" height="1536">
+          <span class="badge">${esc(t("best"))}</span>
           <span class="quick">${esc(t("view"))}</span>
         </button>
         <div class="card-body">
           <h3>${esc(t("model"))}</h3>
-          <div class="card-color"><span class="dot" style="${dotStyle(p)}"></span>${esc(p[lang])}</div>
+          <div class="card-color">${PRODUCTS.length} ${lang === "ar" ? "ألوان متاحة" : "couleurs disponibles"}</div>
           <div class="card-foot">
             <span class="price">${fmt(PRICE)}</span>
-            <button class="add-btn" type="button" data-add="${p.id}" aria-label="${esc(t("add"))}: ${esc(name(p))}">+</button>
+            <button class="add-btn" type="button"
+              data-view="${p.id}" aria-label="${esc(t("view"))}">+</button>
           </div>
         </div>
-      </article>`).join("");
+      </article>`;
   }
 
-  /* ---------- quick view ---------- */
+  /* ---------- عرض الساعة واختيار اللون ---------- */
   function renderQuickView() {
     const p = byId(qv.id);
+    if (!p) return;
+
     const img = $("#qvImg");
     img.src = p.img;
     img.alt = name(p);
     $("#qvTitle").textContent = t("model");
     $("#qvColor").textContent = p[lang];
     $("#qvQtyVal").textContent = qv.qty;
-    $("#qvSwatches").innerHTML = PRODUCTS.map(s =>
-      `<button class="swatch" type="button" data-swatch="${s.id}" style="${dotStyle(s)}" aria-pressed="${s.id === qv.id}" aria-label="${esc(s[lang])}" title="${esc(s[lang])}"></button>`
-    ).join("");
+
+    $("#qvSwatches").innerHTML = PRODUCTS.map(s => `
+      <button class="swatch" type="button"
+        data-swatch="${s.id}"
+        style="${dotStyle(s)}"
+        aria-pressed="${s.id === qv.id}"
+        aria-label="${esc(s[lang])}"
+        title="${esc(s[lang])}"></button>
+    `).join("");
   }
 
-  /* ---------- cart ---------- */
+  /* ---------- السلة ---------- */
   function addToCart(id, qty = 1) {
     const line = cart.find(l => l.id === id);
     if (line) line.qty = Math.min(20, line.qty + qty);
     else cart.push({ id, qty });
     saveCart();
     renderCart();
+
     const c = $("#cartCount");
-    c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+    c.classList.remove("bump");
+    void c.offsetWidth;
+    c.classList.add("bump");
     setTimeout(() => c.classList.remove("bump"), 300);
   }
 
   function setQty(id, qty) {
     if (qty <= 0) cart = cart.filter(l => l.id !== id);
-    else { const l = cart.find(x => x.id === id); if (l) l.qty = Math.min(20, qty); }
+    else {
+      const l = cart.find(x => x.id === id);
+      if (l) l.qty = Math.min(20, qty);
+    }
     saveCart();
     renderCart();
   }
@@ -218,13 +242,16 @@
     $("#checkout").hidden = empty;
     $("#cartFoot").hidden = empty;
     $("#cartTotal").textContent = fmt(total());
+
     $("#cartItems").innerHTML = cart.map(l => {
       const p = byId(l.id);
       return `<div class="line">
         <img src="${p.img}" alt="">
         <div>
           <h5>${esc(t("model"))}</h5>
-          <div class="card-color"><span class="dot" style="${dotStyle(p)}"></span>${esc(p[lang])}</div>
+          <div class="card-color">
+            <span class="dot" style="${dotStyle(p)}"></span>${esc(p[lang])}
+          </div>
           <div class="qty">
             <button type="button" data-line="${p.id}" data-step="-1" aria-label="-">−</button>
             <span>${l.qty}</span>
@@ -239,7 +266,7 @@
     }).join("");
   }
 
-  /* ---------- panels ---------- */
+  /* ---------- النوافذ الجانبية ---------- */
   function openPanel(el) {
     closePanels(false);
     lastFocus = document.activeElement;
@@ -247,8 +274,9 @@
     el.hidden = false;
     document.body.classList.add("locked");
     const f = el.querySelector("[data-close]");
-    f && f.focus({ preventScroll: true });
+    if (f) f.focus({ preventScroll: true });
   }
+
   function closePanels(restore = true) {
     $("#overlay").hidden = true;
     $("#quickView").hidden = true;
@@ -256,12 +284,17 @@
     document.body.classList.remove("locked");
     if (restore && lastFocus) lastFocus.focus({ preventScroll: true });
   }
+
   function openQuickView(id) {
     qv = { id, qty: 1 };
     renderQuickView();
     openPanel($("#quickView"));
   }
-  const openCart = () => { renderCart(); openPanel($("#cart")); };
+
+  const openCart = () => {
+    renderCart();
+    openPanel($("#cart"));
+  };
 
   let toastTimer;
   function toast(msg) {
@@ -272,7 +305,7 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
-  /* ---------- checkout ---------- */
+  /* ---------- إتمام الطلب عبر WhatsApp ---------- */
   function submitOrder(e) {
     e.preventDefault();
     const form = $("#checkout");
@@ -281,25 +314,37 @@
     Object.keys(data).forEach(k => (data[k] = String(data[k]).trim()));
 
     $$("input", form).forEach(i => i.removeAttribute("aria-invalid"));
-    if (!cart.length) { err.textContent = t("err_empty"); err.hidden = false; return; }
+
+    if (!cart.length) {
+      err.textContent = t("err_empty");
+      err.hidden = false;
+      return;
+    }
 
     const missing = ["name", "phone", "wilaya", "city"].filter(k => !data[k]);
     if (missing.length) {
       missing.forEach(k => form.elements[k].setAttribute("aria-invalid", "true"));
-      err.textContent = t("err_fields"); err.hidden = false;
+      err.textContent = t("err_fields");
+      err.hidden = false;
       form.elements[missing[0]].focus();
       return;
     }
+
     const digits = data.phone.replace(/\D/g, "");
     if (digits.length < 9 || digits.length > 13) {
       form.elements.phone.setAttribute("aria-invalid", "true");
-      err.textContent = t("err_phone"); err.hidden = false;
+      err.textContent = t("err_phone");
+      err.hidden = false;
       form.elements.phone.focus();
       return;
     }
+
     err.hidden = true;
 
-    const lines = cart.map(l => `• ${t("model")} — ${byId(l.id)[lang]} × ${l.qty} = ${fmt(l.qty * PRICE)}`);
+    const lines = cart.map(l =>
+      `• ${t("model")} — ${byId(l.id)[lang]} × ${l.qty} = ${fmt(l.qty * PRICE)}`
+    );
+
     const msg = [
       t("wa_order"), "",
       `*${t("wa_items")}:*`, ...lines,
@@ -317,31 +362,64 @@
     toast(t("sent"));
   }
 
-  /* ---------- events ---------- */
+  /* ---------- أحداث النقر ---------- */
   document.addEventListener("click", e => {
-    const el = e.target.closest("[data-view],[data-add],[data-filter],[data-swatch],[data-step],[data-remove],[data-close]");
+    const el = e.target.closest(
+      "[data-view],[data-add],[data-filter],[data-swatch],[data-step],[data-remove],[data-close]"
+    );
     if (!el) return;
+
     const d = el.dataset;
 
-    if (d.view) openQuickView(d.view);
-    else if (d.add) { addToCart(d.add); toast(t("added")); }
-    else if (d.filter) { filter = d.filter; renderFilters(); renderProducts(); }
-    else if (d.swatch) { qv.id = d.swatch; renderQuickView(); }
-    else if (d.remove) setQty(d.remove, 0);
-    else if (d.step && d.line) { const l = cart.find(x => x.id === d.line); l && setQty(d.line, l.qty + Number(d.step)); }
-    else if (d.step) { qv.qty = Math.max(1, Math.min(20, qv.qty + Number(d.step))); $("#qvQtyVal").textContent = qv.qty; }
-    else if ("close" in d) {
-      if (el.tagName === "A") { closePanels(false); return; }
+    if (d.view) {
+      openQuickView(d.view);
+    } else if (d.add) {
+      addToCart(d.add);
+      toast(t("added"));
+    } else if (d.filter) {
+      filter = d.filter;
+      renderFilters();
+      renderProducts();
+    } else if (d.swatch) {
+      qv.id = d.swatch;
+      renderQuickView();
+    } else if (d.remove) {
+      setQty(d.remove, 0);
+    } else if (d.step && d.line) {
+      const l = cart.find(x => x.id === d.line);
+      if (l) setQty(d.line, l.qty + Number(d.step));
+    } else if (d.step) {
+      qv.qty = Math.max(1, Math.min(20, qv.qty + Number(d.step)));
+      $("#qvQtyVal").textContent = qv.qty;
+    } else if ("close" in d) {
+      if (el.tagName === "A") {
+        closePanels(false);
+        return;
+      }
       closePanels();
     }
   });
 
   $("#overlay").addEventListener("click", () => closePanels());
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closePanels(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closePanels();
+  });
+
   $("#cartBtn").addEventListener("click", openCart);
-  $("#qvAdd").addEventListener("click", () => { addToCart(qv.id, qv.qty); closePanels(); toast(t("added")); });
-  $("#qvBuy").addEventListener("click", () => { addToCart(qv.id, qv.qty); openCart(); });
+
+  $("#qvAdd").addEventListener("click", () => {
+    addToCart(qv.id, qv.qty);
+    closePanels();
+    toast(t("added"));
+  });
+
+  $("#qvBuy").addEventListener("click", () => {
+    addToCart(qv.id, qv.qty);
+    openCart();
+  });
+
   $("#checkout").addEventListener("submit", submitOrder);
+
   $("#langBtn").addEventListener("click", () => {
     lang = lang === "ar" ? "fr" : "ar";
     localStorage.setItem("aionur_lang", lang);
