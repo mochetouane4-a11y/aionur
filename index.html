@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIONUR | متجر الساعات والإكسسوارات</title>
+<meta name="description" content="AIONUR — ساعات وإكسسوارات مختارة بعناية. اختر لونك، أضفه إلى السلة واطلب عبر WhatsApp مع الدفع عند الاستلام.">
+<meta name="theme-color" content="#072421">
+<meta property="og:title" content="AIONUR | ساعات وإكسسوارات">
+<meta property="og:description" content="تشكيلة مختارة من الساعات — الدفع عند الاستلام.">
+<meta property="og:image" content="images/og.jpg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span data-i18n="topbar">الدفع عند الاستلام · التوصيل إلى جميع الولايات</span>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="AIONUR">
+      <img src="images/mark.webp" alt="" width="44" height="44">
+      <span>AIONUR</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#shop" data-i18n="nav_shop">المتجر</a>
+      <a href="#why" data-i18n="nav_why">لماذا نحن</a>
+      <a href="#faq" data-i18n="nav_faq">الأسئلة الشائعة</a>
+      <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Changer la langue">FR</button>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="السلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="spark" aria-hidden="true"></span><span data-i18n="hero_eyebrow">مجموعة Classic — 7 ألوان</span></p>
+        <h1 data-i18n="hero_title">الوقت يليق بك</h1>
+        <p class="lead" data-i18n="hero_lead">ساعات مختارة بعناية تجمع بين الأناقة والبساطة. اختر لونك المفضّل، واطلب في دقيقة، وادفع عند الاستلام.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#shop" data-i18n="hero_cta">تسوّق الآن</a>
+          <span class="hero-price"><span data-i18n="from">ابتداءً من</span> <strong>2,200 DA</strong></span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-ring" aria-hidden="true"></div>
+        <img class="hero-logo" src="images/logo.webp" alt="شعار AIONUR" width="720" height="720">
+        <img class="hero-watch hw-1" src="images/watch-green-gold.jpg" alt="" aria-hidden="true">
+        <img class="hero-watch hw-2" src="images/watch-blue-dark.jpg" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="trust" aria-label="Avantages">
+    <div class="wrap trust-grid">
+      <div class="trust-item"><span class="t-ico">◆</span><div><strong data-i18n="t1">الدفع عند الاستلام</strong><small data-i18n="t1s">لا تدفع إلا بعد استلام طلبك</small></div></div>
+      <div class="trust-item"><span class="t-ico">◆</span><div><strong data-i18n="t2">توصيل لكل الولايات</strong><small data-i18n="t2s">تفاصيل التوصيل تُؤكَّد عند الطلب</small></div></div>
+      <div class="trust-item"><span class="t-ico">◆</span><div><strong data-i18n="t3">طلب سريع عبر WhatsApp</strong><small data-i18n="t3s">نرد عليك لتأكيد الطلب</small></div></div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow center"><span class="spark" aria-hidden="true"></span>AIONUR COLLECTION</p>
+        <h2 data-i18n="shop_title">المتجر</h2>
+        <p data-i18n="shop_sub">نفس الموديل الكلاسيكي بسبعة ألوان. اضغط على أي ساعة لمشاهدتها عن قرب.</p>
+      </div>
+
+      <div class="filters" id="filters" role="tablist" aria-label="Filtres"></div>
+
+      <div class="products" id="products"></div>
+
+      <p class="disclaimer" data-i18n="disclaimer">ملاحظة: هذه الساعات ليست منتجات Rolex أصلية ولا تحمل ضمان العلامة. الصور حقيقية للمنتج المتوفر.</p>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="why" id="why">
+    <div class="wrap why-grid">
+      <div class="why-media">
+        <img src="images/logo.webp" alt="" width="720" height="720" loading="lazy">
+      </div>
+      <div class="why-copy">
+        <p class="eyebrow"><span class="spark" aria-hidden="true"></span>ABOUT AIONUR</p>
+        <h2 data-i18n="why_title">أسلوبك يبدأ من التفاصيل</h2>
+        <p data-i18n="why_p">في AIONUR نختار ساعات وإكسسوارات تضيف لمسة مميزة إلى إطلالتك. نصف كل منتج بصدق، ونرسل لك صوراً حقيقية قبل التأكيد إن رغبت.</p>
+        <ul class="why-list">
+          <li data-i18n="w1">سوار معدني متين وتصميم كلاسيكي يناسب كل المناسبات</li>
+          <li data-i18n="w2">سبعة ألوان للميناء لتختار ما يناسب ذوقك</li>
+          <li data-i18n="w3">تغليف أنيق مناسب للهدايا</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow center"><span class="spark" aria-hidden="true"></span>FAQ</p>
+        <h2 data-i18n="faq_title">الأسئلة الشائعة</h2>
+      </div>
+      <details><summary data-i18n="q1">كيف أطلب؟</summary><p data-i18n="a1">اختر اللون، أضف الساعة إلى السلة، ثم املأ معلوماتك واضغط «إرسال الطلب عبر WhatsApp». ستصلنا رسالة بتفاصيل طلبك ونتواصل معك للتأكيد.</p></details>
+      <details><summary data-i18n="q2">كيف يتم الدفع؟</summary><p data-i18n="a2">الدفع نقداً عند الاستلام، بعد أن تستلم طلبك.</p></details>
+      <details><summary data-i18n="q3">كم تكلفة ومدة التوصيل؟</summary><p data-i18n="a3">تختلف حسب الولاية، ونؤكدها لك عند التواصل معك قبل الإرسال.</p></details>
+      <details><summary data-i18n="q4">هل الساعات أصلية؟</summary><p data-i18n="a4">لا، هذه الساعات ليست منتجات Rolex أصلية. نصف منتجاتنا بدقة ونرسل صوراً حقيقية لها.</p></details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-box">
+      <img src="images/mark.webp" alt="" width="72" height="72" loading="lazy">
+      <h2 data-i18n="contact_title">لديك سؤال؟</h2>
+      <p data-i18n="contact_p">راسلنا لمعرفة التوفر وتفاصيل الطلب والتوصيل.</p>
+      <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener" data-i18n="contact_cta">تواصل عبر WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="images/mark.webp" alt="" width="36" height="36"><span>AIONUR</span></a>
+    <p>© 2026 AIONUR. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+
+<!-- Quick view -->
+<div class="overlay" id="overlay" hidden></div>
+
+<div class="modal" id="quickView" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+  <button class="icon-btn close" type="button" data-close aria-label="إغلاق">✕</button>
+  <div class="qv-grid">
+    <div class="qv-media"><img id="qvImg" src="" alt=""></div>
+    <div class="qv-info">
+      <p class="eyebrow"><span class="spark" aria-hidden="true"></span>Classic</p>
+      <h3 id="qvTitle"></h3>
+      <p class="qv-price">2,200 DA</p>
+      <p class="qv-desc" data-i18n="qv_desc">ساعة بتصميم كلاسيكي، علبة معدنية وإطار مضلّع، سوار معدني بلون فضي أو ثنائي اللون. ليست ساعة Rolex أصلية.</p>
+      <p class="label"><span data-i18n="color">اللون</span>: <strong id="qvColor"></strong></p>
+      <div class="swatches" id="qvSwatches"></div>
+      <p class="label" data-i18n="qty">الكمية</p>
+      <div class="qty" id="qvQty">
+        <button type="button" data-step="-1" aria-label="-">−</button>
+        <span id="qvQtyVal">1</span>
+        <button type="button" data-step="1" aria-label="+">+</button>
+      </div>
+      <div class="qv-actions">
+        <button class="btn btn-primary" type="button" id="qvAdd" data-i18n="add">أضف إلى السلة</button>
+        <button class="btn btn-ghost" type="button" id="qvBuy" data-i18n="buy_now">اطلب الآن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer-head">
+    <h3 id="cartTitle" data-i18n="cart">سلة التسوق</h3>
+    <button class="icon-btn" type="button" data-close aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartEmpty" class="cart-empty">
+      <img src="images/mark.webp" alt="" width="64" height="64">
+      <p data-i18n="empty">سلتك فارغة حالياً.</p>
+      <a class="btn btn-ghost" href="#shop" data-close data-i18n="hero_cta">تسوّق الآن</a>
+    </div>
+
+    <form id="checkout" class="checkout" novalidate>
+      <h4 data-i18n="your_info">معلومات التوصيل</h4>
+      <label><span data-i18n="f_name">الاسم الكامل</span><input name="name" autocomplete="name" required></label>
+      <label><span data-i18n="f_phone">رقم الهاتف</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XX XX XX" required dir="ltr"></label>
+      <div class="row">
+        <label><span data-i18n="f_wilaya">الولاية</span><input name="wilaya" required></label>
+        <label><span data-i18n="f_city">البلدية</span><input name="city" required></label>
+      </div>
+      <label><span data-i18n="f_address">العنوان (اختياري)</span><input name="address" autocomplete="street-address"></label>
+      <label><span data-i18n="f_notes">ملاحظات (اختياري)</span><textarea name="notes" rows="2"></textarea></label>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+    </form>
+  </div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="sum"><span data-i18n="subtotal">المجموع</span><strong id="cartTotal">0 DA</strong></div>
+    <p class="muted small" data-i18n="ship_note">تكلفة التوصيل تُضاف وتُؤكَّد عند الاتصال بك. الدفع عند الاستلام.</p>
+    <button class="btn btn-primary block" type="submit" form="checkout" id="sendOrder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>
+      <span data-i18n="send">إرسال الطلب عبر WhatsApp</span>
+    </button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
